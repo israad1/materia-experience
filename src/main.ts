@@ -7,6 +7,7 @@ import { Chrome } from './ui/chrome';
 import { mountLab } from './ui/lab';
 import { installLens } from './ui/lens';
 import { clamp, range } from './utilities/math';
+import { isSoftwareRenderer } from './performance/quality';
 import type { Engine, FrameInfo } from './graphics/renderer/Engine';
 
 const root = document.documentElement;
@@ -45,12 +46,16 @@ chrome.onRestart = () => {
   window.scrollTo({ top: 0, behavior: store.get().motion === 'full' ? 'smooth' : 'auto' });
   engine?.resetLabView();
 };
-chrome.onQualityChange = () => engine?.applyQualityPreference();
+chrome.onQualityChange = () => {
+  if (engine) engine.applyQualityPreference();
+  // Choosing a tier explicitly opts in to rendering even on a software rasteriser.
+  else if (store.get().gfx === 'static' && store.get().quality !== 'auto') boot().catch((e) => fallback(String(e)));
+};
 chrome.statsProvider = () => {
   const s = store.get();
   const st = engine?.stats;
   return {
-    renderer: s.gfx === 'static' ? 'Not available (static fallback)' : s.renderer || 'Starting',
+    renderer: s.gfx === 'static' ? `Static composition: ${s.renderer}` : s.renderer || 'Starting',
     tier: st ? `${st.tier}${s.quality === 'auto' ? ' (automatic)' : ''}` : 'None',
     detected: st?.detected ?? '',
     fps: st ? `${Math.round(st.fps)} fps` : '–',
@@ -172,7 +177,7 @@ start();
 // ---- Graphics: loaded after first paint, in its own chunk ----
 function fallback(reason: string): void {
   root.dataset.gfx = 'static';
-  store.set({ gfx: 'static' });
+  store.set({ gfx: 'static', renderer: reason });
   console.info(`[materia] static fallback: ${reason}`);
 }
 
@@ -181,6 +186,9 @@ async function boot(): Promise<void> {
   const caps = probeCapabilities();
   if (!caps.webgl2) return fallback('WebGL 2 unavailable');
   if (!caps.floatTargets) return fallback('float render targets unavailable');
+  // A full-screen raymarcher on a CPU rasteriser runs at a few frames per second and starves input.
+  // Visitors without hardware acceleration get the static composition unless they explicitly pick a tier.
+  if ((caps.softwareOnly || isSoftwareRenderer(caps.gpu)) && store.get().quality === 'auto') return fallback('software rendering only');
   try {
     engine = new Engine(canvas, store, caps);
   } catch (err) {
@@ -199,10 +207,11 @@ async function boot(): Promise<void> {
   });
 }
 
-const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 300 }) : setTimeout(cb, 1));
-idle(() => {
-  boot().catch((e) => fallback(String(e)));
-});
+// Start graphics after the page has loaded and the main thread is idle, so text and controls are interactive first.
+const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 1));
+const startGraphics = () => idle(() => boot().catch((e) => fallback(String(e))));
+if (document.readyState === 'complete') startGraphics();
+else window.addEventListener('load', startGraphics, { once: true });
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {

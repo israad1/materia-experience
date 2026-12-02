@@ -30,6 +30,8 @@ export const TIER_ORDER: readonly Tier[] = ['low', 'balanced', 'high'];
 
 export interface Capabilities {
   webgl2: boolean;
+  /** WebGL is only available through a software rasteriser. */
+  softwareOnly?: boolean;
   floatTargets: boolean;
   /** Unmasked GPU renderer string, when exposed. */
   gpu: string;
