@@ -1212,7 +1212,8 @@ html[data-gfx='static'] .lab__panel {
   opacity: 0.45;
   pointer-events: none;
 }
-html[data-gfx='static'] .lab__unavailable {
+html[data-gfx='static'][data-gfx-why='webgl'] .lab__unavailable[data-why='webgl'],
+html[data-gfx='static'][data-gfx-why='software'] .lab__unavailable[data-why='software'] {
   display: block;
   position: absolute;
   left: var(--gutter);

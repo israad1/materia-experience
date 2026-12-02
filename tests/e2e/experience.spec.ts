@@ -59,7 +59,9 @@ test.describe('navigation', () => {
 test.describe('laboratory', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/#laboratory');
-    await gfxSettled(page);
+    const gfx = await gfxSettled(page);
+    // Without hardware WebGL the panel is intentionally disabled; that path is covered under "graphics fallback".
+    test.skip(gfx === 'static', 'The live laboratory needs hardware-accelerated WebGL 2');
   });
 
   test('material presets switch and load their own conditions', async ({ page }) => {

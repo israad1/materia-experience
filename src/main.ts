@@ -42,6 +42,18 @@ mountLab(document.querySelector<HTMLElement>('[data-lab-panel]')!, store, {
   },
 });
 
+// Re-anchor deep links once fonts have settled the layout: WebKit can lose the
+// native hash jump when section heights change after first paint.
+const deepLink = document.getElementById(location.hash.slice(1));
+if (deepLink && (CHAPTERS as readonly string[]).includes(deepLink.id)) {
+  const startY = window.scrollY;
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const top = deepLink.getBoundingClientRect().top;
+    // Skip if the reader has already scrolled away, or the jump already landed.
+    if (Math.abs(window.scrollY - startY) < 2 && Math.abs(top) > 2) deepLink.scrollIntoView({ block: 'start' });
+  }));
+}
+
 chrome.onRestart = () => {
   window.scrollTo({ top: 0, behavior: store.get().motion === 'full' ? 'smooth' : 'auto' });
   engine?.resetLabView();
@@ -177,6 +189,7 @@ start();
 // ---- Graphics: loaded after first paint, in its own chunk ----
 function fallback(reason: string): void {
   root.dataset.gfx = 'static';
+  root.dataset.gfxWhy = reason === 'software rendering only' ? 'software' : 'webgl';
   store.set({ gfx: 'static', renderer: reason });
   console.info(`[materia] static fallback: ${reason}`);
 }

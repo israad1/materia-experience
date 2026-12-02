@@ -59,8 +59,14 @@ export class Chrome {
       const sys = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
       this.setMotion(s.motion === 'paused' ? sys : 'paused');
     });
-    document.getElementById('settings-open')!.addEventListener('click', () => this.open(this.settings));
-    document.getElementById('chapters-open')!.addEventListener('click', () => this.open(this.chaptersDialog));
+    const settingsOpen = document.getElementById('settings-open')!;
+    const chaptersOpen = document.getElementById('chapters-open')!;
+    settingsOpen.addEventListener('click', () => this.open(this.settings));
+    chaptersOpen.addEventListener('click', () => this.open(this.chaptersDialog));
+    // Return focus to the opener explicitly: Safari doesn't focus buttons on click,
+    // so the dialog's own focus restoration would otherwise land on <body>.
+    this.settings.addEventListener('close', () => settingsOpen.focus({ preventScroll: true }));
+    this.chaptersDialog.addEventListener('close', () => chaptersOpen.focus({ preventScroll: true }));
     this.chaptersDialog.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) this.chaptersDialog.close();
     });
