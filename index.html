@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MATERIA® — The Future of Matter</title>
+    <meta name="description" content="An interactive study of matter in six states: liquid metal, crystal, particles, fluid, a material laboratory and a final singularity. Real-time graphics you can touch." />
+    <meta name="theme-color" content="#D3D6DB" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/fonts/bricolage-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MATERIA® — The Future of Matter" />
+    <meta property="og:description" content="Nothing is static. Everything transforms. An interactive study of matter in six states." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Set the motion/graphics mode before first paint to avoid a flash of the wrong state.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var p = JSON.parse(localStorage.getItem('materia:prefs:v1') || '{}');
+          var m = p.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full');
+          d.dataset.motion = m;
+        } catch (e) { d.dataset.motion = 'full'; }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#laboratory">Skip to the laboratory</a>
+
+    <header class="masthead" data-tone="light">
+      <a class="brand" href="#genesis" aria-label="MATERIA, back to the beginning">MATERIA<sup>®</sup></a>
+      <nav class="chapters glass" aria-label="Chapters">
+        <span class="chapters__lens" aria-hidden="true"></span>
+        <ol>
+          <li><a href="#genesis" data-chapter="genesis">Genesis</a></li>
+          <li><a href="#crystallization" data-chapter="crystallization">Crystal</a></li>
+          <li><a href="#dissolution" data-chapter="dissolution">Dissolution</a></li>
+          <li><a href="#liquid" data-chapter="liquid">Liquid</a></li>
+          <li><a href="#laboratory" data-chapter="laboratory">Laboratory</a></li>
+          <li><a href="#singularity" data-chapter="singularity">Singularity</a></li>
+        </ol>
+      </nav>
+      <div class="masthead__tools">
+        <button class="glass btn btn--icon" type="button" id="motion-toggle" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true" class="i-pause"><rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true" class="i-play"><path d="M6 4.5v11l9-5.5z"/></svg>
+          <span class="label">Pause motion</span>
+        </button>
+        <button class="glass btn" type="button" id="settings-open" aria-haspopup="dialog">Settings</button>
+        <button class="glass btn chapters-open" type="button" id="chapters-open" aria-haspopup="dialog">Chapters</button>
+      </div>
+    </header>
+
+    <div class="rail" aria-hidden="true">
+      <div class="rail__track"><div class="rail__fill"></div></div>
+      <p class="rail__label">Genesis</p>
+    </div>
+
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="flare" aria-hidden="true"></div>
+
+    <main>
+      <!-- I. GENESIS -->
+      <section id="genesis" class="chapter chapter--light" style="--len: 1.7" aria-labelledby="genesis-title">
+        <div class="stage" data-matter-stage>
+          <h1 id="genesis-title" class="sr-only">Matter in motion.</h1>
+          <p class="hero-word hero-word--back" aria-hidden="true" data-kinetic>
+            <span>M</span><span>a</span><span>t</span><span>t</span><span>e</span><span>r</span>
+          </p>
+          <p class="hero-word hero-word--front" aria-hidden="true" data-kinetic>
+            <span>i</span><span>n</span><span>&nbsp;</span><span>m</span><span>o</span><span>t</span><span>i</span><span>o</span><span>n</span><span>.</span>
+          </p>
+          <div class="hero-copy">
+            <p class="lede">An exploration of the invisible forces that shape everything.</p>
+            <p class="hint">Drag to turn it. Move across the surface to disturb it.</p>
+          </div>
+          <dl class="readout readout--hero">
+            <div><dt>Surface energy</dt><dd data-readout="surface">0.000</dd></div>
+            <div><dt>State</dt><dd>Liquid</dd></div>
+          </dl>
+          <p class="cue" aria-hidden="true">Scroll to cool it</p>
+          <figure class="fallback-art fallback-art--metal" aria-hidden="true"></figure>
+        </div>
+      </section>
+
+      <!-- II. CRYSTALLIZATION -->
+      <section id="crystallization" class="chapter chapter--light" style="--len: 2.4" aria-labelledby="crystal-title">
+        <div class="stage">
+          <div class="copy copy--left">
+            <p class="numeral" aria-hidden="true">II</p>
+            <h2 id="crystal-title" data-split>Order from disorder.</h2>
+            <p>Cool a liquid slowly and its atoms stop wandering. Each one finds neighbours, locks an angle and repeats it. A crystal is the same decision, made everywhere at once.</p>
+            <p class="sr-only">The liquid sculpture freezes into a cubic lattice of octahedral nodes joined by thin bonds. Crystals nucleate at scattered sites first and spread until the whole volume is ordered.</p>
+          </div>
+          <div class="order" role="group" aria-label="Crystallization progress">
+            <p class="order__label">Order parameter</p>
+            <p class="order__value" data-readout="order">0.00</p>
+            <div class="order__bar" aria-hidden="true"><span></span></div>
+            <p class="order__phase" data-readout="phase">Liquid</p>
+          </div>
+          <ul class="annotations" aria-hidden="true">
+            <li class="anno" data-anno="0.2" style="--ax: -0.95; --ay: -0.7">Nucleation site</li>
+            <li class="anno" data-anno="0.5" style="--ax: 0.9; --ay: -0.45">Octahedral node</li>
+            <li class="anno" data-anno="0.75" style="--ax: -0.85; --ay: 0.75">Bond length 0.46</li>
+          </ul>
+          <figure class="fallback-art fallback-art--crystal" aria-hidden="true"></figure>
+        </div>
+      </section>
+
+      <!-- III. DISSOLUTION -->
+      <section id="dissolution" class="chapter chapter--dark" style="--len: 3.2" aria-labelledby="dissolution-title">
+        <div class="stage">
+          <div class="copy copy--top">
+            <p class="numeral" aria-hidden="true">III</p>
+            <h2 id="dissolution-title" data-split>Every bond is temporary.</h2>
+            <p>Add energy and the lattice lets go. Each particle keeps its own momentum, then falls into the next pattern a force describes.</p>
+          </div>
+          <ol class="sequence" aria-label="Particle formations">
+            <li data-shape="lattice">Lattice</li>
+            <li data-shape="sphere">Shell</li>
+            <li data-shape="vortex">Vortex</li>
+            <li data-shape="equation">Mass becomes energy</li>
+          </ol>
+          <dl class="readout readout--corner">
+            <div><dt>Particles</dt><dd data-readout="particles">–</dd></div>
+          </dl>
+          <p class="hint hint--corner">Move through the cloud to push it apart.</p>
+          <figure class="fallback-art fallback-art--particles" aria-hidden="true"></figure>
+        </div>
+      </section>
+
+      <!-- IV. LIQUID -->
+      <section id="liquid" class="chapter chapter--dark" style="--len: 2" aria-labelledby="liquid-title">
+        <div class="stage">
+          <div class="copy copy--bottom">
+            <p class="numeral" aria-hidden="true">IV</p>
+            <h2 id="liquid-title" data-split>Liquid remembers the last touch.</h2>
+            <p>This surface is solved live: velocity, pressure and vorticity on a grid, sixty times a second. The word underneath bends wherever the liquid is deep.</p>
+            <p class="hint">Move across the screen. On touch, drag through it.</p>
+          </div>
+          <dl class="readout readout--corner">
+            <div><dt>Kinetic energy</dt><dd data-readout="fluid">0.00</dd></div>
+          </dl>
+          <p class="fallback-art fallback-art--liquid" aria-hidden="true">Liquid</p>
+        </div>
+      </section>
+
+      <!-- V. LABORATORY -->
+      <section id="laboratory" class="chapter chapter--dark lab" aria-labelledby="lab-title">
+        <div class="lab__stage" data-matter-stage>
+          <div class="lab__intro">
+            <p class="numeral" aria-hidden="true">V</p>
+            <h2 id="lab-title">The laboratory</h2>
+          </div>
+          <div class="lab__view-tools">
+            <button class="glass btn btn--icon" type="button" data-lab="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="2" rx="1"/></svg></button>
+            <button class="glass btn btn--icon" type="button" data-lab="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="2" rx="1"/><rect x="9" y="4" width="2" height="12" rx="1"/></svg></button>
+            <p class="hint">Drag to rotate</p>
+          </div>
+          <p class="lab__description sr-only" aria-live="polite" data-lab-description></p>
+          <figure class="fallback-art fallback-art--metal" aria-hidden="true"></figure>
+        </div>
+        <form class="lab__panel glass" aria-label="Laboratory controls" data-lab-panel>
+          <p class="lab__disclaimer">An artistic simulation inspired by physics. The controls change real dynamics and optics, but this is not a validated scientific model.</p>
+          <fieldset class="materials">
+            <legend>Material</legend>
+            <div class="materials__list" data-materials></div>
+            <p class="materials__note" data-material-note></p>
+          </fieldset>
+          <fieldset class="params">
+            <legend>Conditions</legend>
+            <div data-params></div>
+          </fieldset>
+          <div class="lab__actions">
+            <button class="btn glass" type="button" data-lab="run" aria-pressed="false">Pause simulation</button>
+            <button class="btn glass" type="button" data-lab="reset">Reset</button>
+            <button class="btn glass" type="button" data-lab="share">Copy link</button>
+            <button class="btn glass" type="button" data-lab="fullscreen">Enter fullscreen</button>
+          </div>
+          <p class="lab__status" role="status" data-lab-status></p>
+        </form>
+        <p class="lab__unavailable">The laboratory needs WebGL 2, which this browser hasn't made available. Everything else on the page still works.</p>
+      </section>
+
+      <!-- VI. SINGULARITY -->
+      <section id="singularity" class="chapter chapter--dark" style="--len: 2.7" aria-labelledby="singularity-title">
+        <div class="stage">
+          <div class="copy copy--top copy--center singularity__intro">
+            <p class="numeral" aria-hidden="true">VI</p>
+            <p class="singularity__lead">All of it, back to one point.</p>
+          </div>
+          <div class="singularity__end">
+            <h2 id="singularity-title" data-split>Everything transforms.</h2>
+          </div>
+          <p class="fallback-art fallback-art--wordmark" aria-hidden="true">MATERIA</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon chapter--dark">
+      <div class="colophon__actions">
+        <a class="btn glass btn--large" href="#laboratory">Return to the laboratory</a>
+        <button class="btn glass btn--large" type="button" data-restart>Begin again</button>
+      </div>
+      <div class="colophon__text">
+        <p>MATERIA is an artistic study of matter. Every surface here is computed in your browser in real time; nothing is a video.</p>
+        <p>Set in Bricolage Grotesque and Geist Mono, both under the SIL Open Font License. Rendered with three.js and WebGL 2.</p>
+      </div>
+    </footer>
+
+    <dialog class="sheet glass" id="settings" aria-labelledby="settings-title">
+      <form method="dialog" class="sheet__inner">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset>
+          <legend>Graphics quality</legend>
+          <label><input type="radio" name="quality" value="auto" /> <span>Automatic <small data-detected></small></span></label>
+          <label><input type="radio" name="quality" value="high" /> <span>High</span></label>
+          <label><input type="radio" name="quality" value="balanced" /> <span>Balanced</span></label>
+          <label><input type="radio" name="quality" value="low" /> <span>Low</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Motion</legend>
+          <label><input type="radio" name="motion" value="full" /> <span>Full</span></label>
+          <label><input type="radio" name="motion" value="reduced" /> <span>Reduced <small>calmer, no ambient movement</small></span></label>
+          <label><input type="radio" name="motion" value="paused" /> <span>Paused <small>moves only when you scroll</small></span></label>
+        </fieldset>
+        <dl class="sheet__stats">
+          <div><dt>Renderer</dt><dd data-stat="renderer">–</dd></div>
+          <div><dt>Tier in use</dt><dd data-stat="tier">–</dd></div>
+          <div><dt>Frame rate</dt><dd data-stat="fps">–</dd></div>
+          <div><dt>Resolution scale</dt><dd data-stat="scale">–</dd></div>
+          <div><dt>WebGPU</dt><dd data-stat="webgpu">–</dd></div>
+        </dl>
+        <button class="btn glass" value="close">Done</button>
+      </form>
+    </dialog>
+
+    <dialog class="sheet glass" id="chapters-dialog" aria-labelledby="chapters-title">
+      <form method="dialog" class="sheet__inner">
+        <h2 id="chapters-title">Chapters</h2>
+        <ol class="sheet__chapters">
+          <li><a href="#genesis">Genesis</a></li>
+          <li><a href="#crystallization">Crystallization</a></li>
+          <li><a href="#dissolution">Dissolution</a></li>
+          <li><a href="#liquid">Liquid state</a></li>
+          <li><a href="#laboratory">The laboratory</a></li>
+          <li><a href="#singularity">Singularity</a></li>
+        </ol>
+        <button class="btn glass" value="close">Close</button>
+      </form>
+    </dialog>
+
+    <noscript><p class="noscript">MATERIA's simulations need JavaScript. The text of every chapter is still here to read.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
