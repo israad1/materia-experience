@@ -12,6 +12,7 @@ MATERIA is an experimental scroll-driven WebGL 2 experience. It follows matter t
 6. **Singularity:** the closing sequence.
 
 - **Live site:** https://materia-experience.vercel.app
+- **Source:** https://github.com/israad1/materia-experience
 - **Creative direction (Figma, partial):** https://www.figma.com/design/Z5jKQgxcvpN9z2vECAKDlU
 
 | | |

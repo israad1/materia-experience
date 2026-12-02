@@ -11,7 +11,7 @@ Status labels: **Verified** means checked directly against the running artefact.
 | Production site | Verified | https://materia-experience.vercel.app |
 | Vercel project | Verified | `materia-experience` (new project; no other projects were touched) |
 | Figma file | Partial | https://www.figma.com/design/Z5jKQgxcvpN9z2vECAKDlU |
-| Git | Verified | Local repository `~/materia-experience`, branch `master`, clean tree (see `git log`). **No remote:** nothing has been pushed to GitHub. |
+| Git | Verified | https://github.com/israad1/materia-experience (private), branch `master` |
 
 ## Production verification
 
