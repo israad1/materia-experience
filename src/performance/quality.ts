@@ -102,9 +102,21 @@ export class AdaptiveQuality {
   private slowFor = 0;
   private fastFor = 0;
   private floorFor = 0;
+  /** Fast-settling frame time, used only to judge whether a scale-down helped. */
+  private recent: number;
+  /** `recent` just before the last scale-down. */
+  private beforeDrop: number | null = null;
+  private target: number;
   constructor(private cfg: AdaptiveConfig = DEFAULT_ADAPTIVE, initialScale = 1) {
     this.scale = initialScale;
     this.ema = cfg.targetMs;
+    this.recent = cfg.targetMs;
+    this.target = cfg.targetMs;
+  }
+
+  /** Current frame-time target. Rises above the configured one when the display itself is capped. */
+  get targetMs(): number {
+    return this.target;
   }
 
   get averageMs(): number {
@@ -115,6 +127,9 @@ export class AdaptiveQuality {
     this.scale = scale;
     this.ema = this.cfg.targetMs;
     this.slowFor = this.fastFor = this.floorFor = 0;
+    this.beforeDrop = null;
+    this.recent = this.cfg.targetMs;
+    this.target = this.cfg.targetMs;
   }
 
   /** Feed one frame. `frameMs` is the measured frame interval. */
@@ -123,7 +138,9 @@ export class AdaptiveQuality {
     const ms = Math.min(frameMs, 100);
     const dt = ms / 1000;
     this.ema += (ms - this.ema) * 0.08;
-    const { targetMs, minScale, maxScale, downAfter, upAfter, tierDownAfter } = this.cfg;
+    this.recent += (ms - this.recent) * 0.3;
+    const { minScale, maxScale, downAfter, upAfter, tierDownAfter } = this.cfg;
+    const targetMs = this.target;
     let tierDown = false;
 
     if (this.ema > targetMs * 1.18) {
@@ -138,8 +155,22 @@ export class AdaptiveQuality {
     }
 
     if (this.slowFor > downAfter && this.scale > minScale) {
-      this.scale = Math.max(minScale, this.scale - 0.1);
+      if (this.beforeDrop !== null && this.recent > this.beforeDrop * 0.95) {
+        // The last drop in resolution didn't shorten frames: the limit is the display
+        // cadence (a 30 Hz power-saving cap, say), not the GPU. Accept that cadence
+        // as the target and restore the resolution instead of degrading further.
+        this.target = this.recent * 1.05;
+        this.scale = Math.min(maxScale, this.scale + 0.1);
+        this.beforeDrop = null;
+      } else {
+        this.beforeDrop = this.recent;
+        this.scale = Math.max(minScale, this.scale - 0.1);
+      }
       this.slowFor = 0;
+    } else if (this.fastFor > upAfter && this.target > this.cfg.targetMs && this.ema < this.cfg.targetMs * 1.05) {
+      // The display cap has lifted (back on mains power, say): aim for full frame rate again.
+      this.target = this.cfg.targetMs;
+      this.fastFor = 0;
     } else if (this.fastFor > upAfter && this.scale < maxScale) {
       this.scale = Math.min(maxScale, this.scale + 0.05);
       this.fastFor = 0;

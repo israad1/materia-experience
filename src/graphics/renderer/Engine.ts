@@ -278,8 +278,8 @@ export class Engine {
     this.dirty = true;
   }
 
-  get stats(): { tier: Tier; detected: Tier; scale: number; fps: number; particles: number } {
-    return { tier: this.tier, detected: this.detected, scale: this.adaptive.scale, fps: this.fps, particles: this.particles?.count ?? TIERS[this.tier].particleSide ** 2 };
+  get stats(): { tier: Tier; detected: Tier; scale: number; targetMs: number; fps: number; particles: number } {
+    return { tier: this.tier, detected: this.detected, scale: this.adaptive.scale, targetMs: this.adaptive.targetMs, fps: this.fps, particles: this.particles?.count ?? TIERS[this.tier].particleSide ** 2 };
   }
 
   private resize(): void {

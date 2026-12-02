@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AdaptiveQuality, TIERS, detectTier, lowerTier, resolveTier, type Capabilities } from '../../src/performance/quality';
+import { AdaptiveQuality, DEFAULT_ADAPTIVE, TIERS, detectTier, lowerTier, resolveTier, type Capabilities } from '../../src/performance/quality';
 
 const caps = (o: Partial<Capabilities> = {}): Capabilities => ({
   webgl2: true, floatTargets: true, gpu: 'ANGLE (Apple, Apple M2 Pro, OpenGL 4.1)', cores: 10, memoryGb: 8, coarsePointer: false, screenArea: 1440 * 900, ...o,
@@ -32,6 +32,16 @@ describe('adaptive quality', () => {
     for (let t = 0; t < seconds * 1000; t += ms) tierDown = q.update(ms, auto).tierDown || tierDown;
     return tierDown;
   };
+  /** GPU-bound load: frame time proportional to pixel count (scale²). */
+  const runLoad = (q: AdaptiveQuality, fullResMs: number, seconds: number, auto = true) => {
+    let tierDown = false;
+    for (let t = 0; t < seconds * 1000; ) {
+      const ms = fullResMs * q.scale * q.scale;
+      tierDown = q.update(ms, auto).tierDown || tierDown;
+      t += ms;
+    }
+    return tierDown;
+  };
 
   it('ignores a single long frame', () => {
     const q = new AdaptiveQuality();
@@ -43,19 +53,20 @@ describe('adaptive quality', () => {
 
   it('scales down under sustained load, but not below the floor', () => {
     const q = new AdaptiveQuality();
-    run(q, 33, 10, false);
+    runLoad(q, 110, 15, false);
     expect(q.scale).toBeCloseTo(0.55, 5);
   });
 
   it('requests a lower tier only in auto mode, after sitting at the floor', () => {
-    expect(run(new AdaptiveQuality(), 40, 12, true)).toBe(true);
-    expect(run(new AdaptiveQuality(), 40, 12, false)).toBe(false);
+    expect(runLoad(new AdaptiveQuality(), 90, 20, true)).toBe(true);
+    expect(runLoad(new AdaptiveQuality(), 90, 20, false)).toBe(false);
   });
 
   it('recovers slowly (asymmetric hysteresis)', () => {
     const q = new AdaptiveQuality();
-    run(q, 33, 3, false);
+    runLoad(q, 60, 3, false);
     const low = q.scale;
+    expect(low).toBeLessThan(1);
     run(q, 8, 1, false);
     expect(q.scale).toBe(low); // one fast second is not enough
     run(q, 8, 10, false);
@@ -72,5 +83,28 @@ describe('adaptive quality', () => {
       prev = q.scale;
     }
     expect(changes).toBe(0);
+  });
+});
+
+describe('AdaptiveQuality under a display refresh cap', () => {
+  it('stops degrading when lowering resolution does not shorten frames', () => {
+    const a = new AdaptiveQuality();
+    // A 30 Hz cap: frames take 33.3 ms no matter the resolution.
+    for (let i = 0; i < 30 * 20; i++) a.update(33.3, true);
+    expect(a.scale).toBeGreaterThanOrEqual(0.9);
+    expect(a.targetMs).toBeGreaterThan(33.3);
+  });
+  it('returns to the full frame-rate target when the cap lifts', () => {
+    const a = new AdaptiveQuality();
+    for (let i = 0; i < 30 * 20; i++) a.update(33.3, true);
+    for (let i = 0; i < 60 * 10; i++) a.update(16.7, true);
+    expect(a.targetMs).toBeCloseTo(DEFAULT_ADAPTIVE.targetMs, 5);
+  });
+  it('still degrades when lowering resolution helps', () => {
+    const a = new AdaptiveQuality();
+    // GPU-bound: frame time scales with pixel count.
+    for (let i = 0; i < 60 * 20; i++) a.update(26 * a.scale * a.scale, true);
+    expect(a.scale).toBeLessThan(0.9);
+    expect(a.targetMs).toBeCloseTo(DEFAULT_ADAPTIVE.targetMs, 5);
   });
 });
