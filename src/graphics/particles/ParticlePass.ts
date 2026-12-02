@@ -144,8 +144,9 @@ export class ParticlePass {
     this.addShape('point', point(this.count, rng));
     this.addShape('burst', sphereShell(this.count, rng, 5.5, 1.5));
     // Text shapes are filled once the display font has loaded (see loadTextShapes).
-    this.addShape('equation', sphereShell(this.count, rng, 1.2, 0.3));
-    this.addShape('wordmark', sphereShell(this.count, rng, 1.2, 0.3));
+    const placeholder = sphereShell(this.count, rng, 1.2, 0.3);
+    this.addShape('equation', placeholder);
+    this.addShape('wordmark', placeholder);
 
     const vu = this.velVar.material.uniforms;
     vu.uTargetA = { value: this.shapes.get('lattice') };
@@ -211,7 +212,10 @@ export class ParticlePass {
   }
 
   /** Rasterise the text silhouettes with the display face. Call after fonts load. */
+  hasTextShapes = false;
+
   loadTextShapes(): void {
+    this.hasTextShapes = true;
     const rng = mulberry32(11);
     const eq = rasterText('E=mc²', 800);
     this.addShape('equation', fromMask(eq.data, eq.w, eq.h, this.count, rng, 4.4, 0.06));

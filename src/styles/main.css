@@ -746,7 +746,7 @@ html.js[data-motion='full'] .hero-word span {
   counter-increment: seq;
   font-size: var(--t-sm);
   color: var(--fg-soft);
-  opacity: 0.55;
+  opacity: 0.8;
   transition:
     opacity var(--dur-base),
     color var(--dur-base);

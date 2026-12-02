@@ -83,7 +83,7 @@ export class Engine {
   private lost = false;
 
   constructor(private canvas: HTMLCanvasElement, private store: Store, caps: Capabilities) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false });
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'default', stencil: false, depth: false });
     if (!this.renderer.capabilities.isWebGL2) throw new Error('WebGL 2 is required');
     this.renderer.autoClear = false;
     this.renderer.setClearColor(0x000000, 0);
@@ -125,7 +125,11 @@ export class Engine {
   /** Build the remaining passes one per idle period, so no single task blocks input for long. */
   private warm(): void {
     const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 200));
-    const steps = [() => this.ensureParticles(), () => this.ensureFluid()];
+    const steps = [
+      () => this.ensureParticles(),
+      () => { if (this.fontsLoaded && this.particles && !this.particles.hasTextShapes) this.particles.loadTextShapes(); },
+      () => this.ensureFluid(),
+    ];
     const next = () => {
       const step = steps.shift();
       if (!step || this.disposed) return;
@@ -138,7 +142,6 @@ export class Engine {
   private ensureParticles(): ParticlePass {
     if (!this.particles) {
       this.particles = new ParticlePass(this.renderer, TIERS[this.tier].particleSide);
-      if (this.fontsLoaded) this.particles.loadTextShapes();
       this.particles.bind();
       void this.renderer.compileAsync(this.particles.scene, this.pcam).catch(() => undefined);
     }

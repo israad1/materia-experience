@@ -192,8 +192,11 @@ window.addEventListener('load', () => scroll.measure());
 start();
 
 // ---- Graphics: loaded after first paint, in its own chunk ----
+const labPanel = document.querySelector<HTMLElement>('[data-lab-panel]')!;
 function fallback(reason: string): void {
   root.dataset.gfx = 'static';
+  // The lab can't run without graphics: take it out of the tab order and the accessibility tree too.
+  labPanel.inert = true;
   root.dataset.gfxWhy = reason === 'software rendering only' ? 'software' : 'webgl';
   store.set({ gfx: 'static', renderer: reason });
   console.info(`[materia] static fallback: ${reason}`);
@@ -216,7 +219,10 @@ async function boot(): Promise<void> {
   engine.onContextLost = () => (root.dataset.gfx = 'static');
   engine.onContextRestored = () => (root.dataset.gfx = 'webgl2');
   document.querySelectorAll<HTMLElement>('[data-matter-stage]').forEach((s) => engine!.attachMatterStage(s));
-  engine.onReady = () => (root.dataset.gfx = 'webgl2');
+  engine.onReady = () => {
+    root.dataset.gfx = 'webgl2';
+    labPanel.inert = false;
+  };
   // Read-only diagnostics for performance measurement and automated tests.
   Object.defineProperty(window, '__materia', { value: { stats: () => engine?.stats ?? null }, configurable: true });
   document.fonts.ready.then(() => {
