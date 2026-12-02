@@ -168,6 +168,7 @@ export class Chrome {
   }
 
   private lensTarget: { x: number; w: number } | null = null;
+  private lensSig = '';
 
   /** Measure the active link once (on chapter change or resize), never per frame. */
   measureLens(): void {
@@ -196,6 +197,9 @@ export class Chrome {
     }
     // Moving glass stretches along its direction of travel, like a droplet.
     const stretch = 1 + Math.min(0.35, Math.abs(v) / 2200);
+    const sig = `${this.lensX.x.toFixed(1)}|${this.lensW.x.toFixed(1)}|${stretch.toFixed(2)}`;
+    if (sig === this.lensSig) return;
+    this.lensSig = sig;
     this.nav.style.setProperty('--lens-x', `${this.lensX.x.toFixed(2)}px`);
     this.nav.style.setProperty('--lens-w', `${this.lensW.x.toFixed(2)}px`);
     this.nav.style.setProperty('--lens-stretch', stretch.toFixed(3));

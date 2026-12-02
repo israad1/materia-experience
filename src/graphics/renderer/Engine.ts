@@ -96,8 +96,30 @@ export class Engine {
     this.resize();
     this.bind();
     store.set({ tier: this.tier, gfx: 'webgl2', renderer: caps.gpu || 'WebGL 2' });
-    this.renderer.compile(this.matterScene, this.ortho);
-    this.warm();
+    this.compileMatter();
+  }
+
+  /** True once the hero shader has finished compiling; the canvas fades in after that. */
+  ready = false;
+  onReady: (() => void) | null = null;
+
+  /**
+   * Compile the raymarcher off the main thread where KHR_parallel_shader_compile
+   * is available. Nothing is drawn until it's ready, so the first frame never
+   * blocks on a synchronous link.
+   */
+  private compileMatter(): void {
+    this.ready = false;
+    this.renderer
+      .compileAsync(this.matterScene, this.ortho)
+      .catch(() => this.renderer.compile(this.matterScene, this.ortho))
+      .finally(() => {
+        if (this.disposed) return;
+        this.ready = true;
+        this.dirty = true;
+        this.onReady?.();
+        this.warm();
+      });
   }
 
   /** Build the remaining passes one per idle period, so no single task blocks input for long. */
@@ -118,7 +140,7 @@ export class Engine {
       this.particles = new ParticlePass(this.renderer, TIERS[this.tier].particleSide);
       if (this.fontsLoaded) this.particles.loadTextShapes();
       this.particles.bind();
-      this.renderer.compile(this.particles.scene, this.pcam);
+      void this.renderer.compileAsync(this.particles.scene, this.pcam).catch(() => undefined);
     }
     return this.particles;
   }
@@ -128,7 +150,7 @@ export class Engine {
       const t = TIERS[this.tier];
       this.fluid = new FluidPass(this.renderer, t.fluidSim, t.fluidDye, t.pressureIterations);
       this.fluidScene.add(this.fluid.display);
-      this.renderer.compile(this.fluidScene, this.ortho);
+      void this.renderer.compileAsync(this.fluidScene, this.ortho).catch(() => undefined);
     }
     return this.fluid;
   }
@@ -299,8 +321,7 @@ export class Engine {
     this.fluidScene.clear();
     this.matter = new MatterPass(TIERS[this.tier]);
     this.matter.objects.forEach((o) => this.matterScene.add(o));
-    this.renderer.compile(this.matterScene, this.ortho);
-    this.warm();
+    this.compileMatter();
     this.dirty = true;
   }
 
@@ -315,7 +336,7 @@ export class Engine {
 
   /** Render one frame for the given scene state. `rawMs` is the measured frame interval. */
   frame(now: number, rawMs: number, m: Metrics, s: SceneState): void {
-    if (this.lost || this.disposed) return;
+    if (this.lost || this.disposed || !this.ready) return;
     const dtReal = Math.min(rawMs / 1000, 0.1);
     const st = this.store.get();
     const motion = st.motion;

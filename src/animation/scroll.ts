@@ -53,6 +53,15 @@ export class ScrollModel {
     return { vw: this.vw, vh: this.vh, chapters };
   }
 
+  /** Viewport-relative top of a chapter's sticky stage, derived from cached measurements. */
+  stageTop(id: ChapterId): number {
+    const r = this.rects.get(id);
+    if (!r) return 0;
+    const y = window.scrollY;
+    const offset = r.top - y;
+    return offset > 0 ? offset : Math.min(0, r.top + r.height - this.vh - y);
+  }
+
   element(id: ChapterId): HTMLElement | undefined {
     return this.rects.get(id)?.el;
   }

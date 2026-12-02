@@ -196,6 +196,11 @@ main {
   color: var(--fg);
 }
 
+/* Without JavaScript nothing blends the page background, so dark chapters paint their own. */
+html:not(.js) .chapter--dark {
+  background: var(--ink);
+}
+
 .stage {
   position: sticky;
   top: 0;

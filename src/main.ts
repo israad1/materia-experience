@@ -104,7 +104,7 @@ function updateDom(m: Metrics, s: SceneState, now: number, dt: number): void {
   const doc = document.documentElement.scrollHeight - m.vh;
   chrome.update(s.active, doc > 0 ? clamp(window.scrollY / doc) : 0, lum, dt);
   kinetic.update(scroll.velocity, dt, store.get().motion === 'full');
-  backdrop.update();
+  backdrop.update(scroll.stageTop('genesis'));
 
   const c = m.chapters;
   write(el.sections.genesis, '--scrolled', range(c.genesis.progress, 0, 0.3).toFixed(3));
@@ -198,7 +198,7 @@ async function boot(): Promise<void> {
   engine.onContextLost = () => (root.dataset.gfx = 'static');
   engine.onContextRestored = () => (root.dataset.gfx = 'webgl2');
   document.querySelectorAll<HTMLElement>('[data-matter-stage]').forEach((s) => engine!.attachMatterStage(s));
-  root.dataset.gfx = 'webgl2';
+  engine.onReady = () => (root.dataset.gfx = 'webgl2');
   // Read-only diagnostics for performance measurement and automated tests.
   Object.defineProperty(window, '__materia', { value: { stats: () => engine?.stats ?? null }, configurable: true });
   document.fonts.ready.then(() => {

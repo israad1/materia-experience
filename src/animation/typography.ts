@@ -62,9 +62,11 @@ export class Backdrop {
     stage.style.setProperty('--back-in-flow', 'hidden');
   }
 
-  /** Follow the stage's on-screen position. */
-  update(): void {
-    const top = this.stage.getBoundingClientRect().top;
+  /**
+   * Follow the stage's on-screen position. `top` is computed from scroll
+   * metrics by the caller, so no layout is read inside the frame loop.
+   */
+  update(top: number): void {
     const t = top > -window.innerHeight * 1.2 ? `translate3d(0, ${top.toFixed(1)}px, 0)` : 'translate3d(0, -200vh, 0)';
     if (t !== this.last) {
       this.el.style.transform = t;
