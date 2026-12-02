@@ -9,7 +9,7 @@ Run on 2 Dec 2026 on macOS (Darwin 24.6), Node, Playwright 1.65.2, against a `vi
 | TypeScript (`npm run typecheck`, strict) | Passes, no errors |
 | ESLint (`npm run lint`) | Passes, no errors |
 | Unit tests (Vitest, `npm test`) | 42 of 42 pass |
-| End-to-end tests (Playwright, `npm run e2e`) | 68 pass, 12 skipped, 0 fail (80 in total) |
+| End-to-end tests (Playwright, `npm run e2e`) | 87 pass, 14 skipped, 0 fail (101 in total), both locally and against the production URL |
 | `npm audit` | 0 vulnerabilities |
 
 ## Unit coverage
@@ -38,6 +38,9 @@ It covers:
 - **Motion preferences:** reduced motion is honoured, and the pause preference persists across reloads.
 - **Fallback:** without WebGL 2 the site stays complete and readable in a static composition, and it recovers from a lost WebGL context.
 - **Responsive layout:** at 1920×1080, 1440×900, 1280×800, 768×1024, 390×844, 375×667 and 844×390, there is no horizontal overflow, navigation is reachable, and touch targets are at least 44 px.
+- **Accessibility:**
+  - axe-core finds no serious or critical violations (Chromium).
+  - A per-chapter WCAG AA contrast check runs in Chromium, Firefox and WebKit. It scrolls into each chapter, waits for the background to settle over rendered frames, then checks the colour of every visible text element against what it actually sits on: the live chapter background, with any glass layers composited on top. axe can't do this here, because the fixed canvas overlaps the text and axe reports it as "incomplete". A sanity run that forced the wrong background made the check fail at 1.28:1.
 - **Visual regression:** baselines of the static fallback at Genesis and the Laboratory (Chromium only, deterministic).
 
 ## Skipped tests and why
@@ -47,12 +50,14 @@ It covers:
 | Lab presets, sliders, pause/reset, shared link | chromium | Headless Chromium only offers SwiftShader (software) WebGL. MATERIA deliberately serves the static composition there, so the lab is disabled. These tests pass in Firefox and WebKit, and were checked by hand in headed Chromium on a hardware GPU. |
 | Fullscreen | chromium, firefox, webkit | Headless browsers either reject the Fullscreen API or render in software. Checked by hand in headed Chromium (Intel UHD 630): the canvas moves into the lab and back. |
 | Context-loss recovery | chromium, firefox, webkit | This test needs `WEBGL_lose_context` on a hardware context. Checked by hand in headed Chromium. |
-| Visual regression | firefox, webkit | Baselines are Chromium-only by design. |
+| Visual regression, axe | firefox, webkit | Chromium-only by design. |
 
 ## Fixed while testing
 
 - **WebKit dialog focus:** Safari doesn't focus a button when it is clicked, so focus fell to `<body>` when a dialog closed. Each dialog now returns focus to the button that opened it.
-- **WebKit deep links:** the native hash jump was sometimes lost when fonts changed section heights. The page now re-anchors once fonts are ready, unless the reader has already scrolled. After the fix, these tests passed 18 of 18 times over three repeated runs.
+- **WebKit deep links:** with `scroll-behavior: smooth`, WebKit animates the jump to the anchor on load, and a late layout change could cut it short, leaving the page at the top. The jump on load is now instant (`html[data-anchoring]`), and the page re-anchors once fonts are ready unless the reader has already used the wheel, touch, keyboard or pointer. After the fix, these tests passed 18 of 18 times against production.
+- **Contrast:** inactive steps in the dissolution sequence were 3.1:1. They now pass.
+- **Static fallback:** the lab panel was only visually disabled, so keyboard users could still reach sliders that did nothing. It is now `inert`.
 - Several layout, contrast and graphics issues were also fixed during visual QA. They are listed in the commit history.
 
 ## Limitations

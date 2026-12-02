@@ -6,14 +6,33 @@ All numbers below were measured, and each applies only to the setup it names. An
 
 | Chunk | Raw | Gzip | Loading |
 | --- | --- | --- | --- |
-| Entry JS | 29.4 KB | 11.4 KB | Blocking |
-| CSS | 24.2 KB | 6.6 KB | Blocking |
-| Engine | 48.6 KB | 16.7 KB | Lazy, after first paint, at idle |
+| Entry JS | 33.1 KB | 12.8 KB | Blocking |
+| CSS | 24.4 KB | 6.7 KB | Blocking |
+| Engine | 47.6 KB | 16.3 KB | Lazy, after first paint, at idle |
 | three.js | 531.8 KB | 131.5 KB | Lazy, with the engine |
 | Bricolage Grotesque (latin, variable) | 131 KB | woff2 | Preloaded |
 | Geist Mono (latin, variable) | 23 KB | woff2 | On demand |
 
 The page is readable and navigable before any WebGL code downloads. Hashed assets and fonts are served `immutable` (see `vercel.json`).
+
+## Lighthouse 12 (production URL)
+
+**Setup:** headless Chrome on macOS, against https://materia-experience.vercel.app on 2 Dec 2026. Each figure is the median of three runs, using Lighthouse's default throttling (mobile: simulated slow 4G with 4× CPU slowdown; desktop preset: no CPU slowdown).
+
+| | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile | 89 | 96 | 100 | 100 | 1.6 s | 2.7 s | 405 ms | 0.001 | 1.7 s |
+| Desktop | 99 | 96 | 100 | 100 | 0.4 s | 0.6 s | 93 ms | 0.015 | 0.7 s |
+
+**Before this round** (single runs): mobile performance was 47 with 4.7 s TBT, and desktop was 70 with 890 ms TBT. Two fixes made the difference:
+
+1. **No discrete-GPU wake-up.** The renderer asked for `powerPreference: 'high-performance'`. On dual-GPU Macs that powers up the discrete GPU, which blocks the main thread for about 0.7 s even without throttling (measured: 740 ms for the first such context, against about 10 ms for a default one). It now uses `'default'`. The integrated GPU already holds 60 fps (see below), and the change also saves battery.
+2. **Smaller idle tasks.** Rasterising the particle text shapes now runs in its own idle step, separate from building the particle pass, and the two placeholder shapes share one array.
+
+**Why accessibility is 96:**
+
+- **Colour contrast:** Lighthouse checks every element against the background at the top of the page (Mist), including light text in chapters that are only ever seen on Ink. The background cross-fades with scroll, so that comparison never happens on screen. The e2e suite checks contrast chapter by chapter against the live background instead (see TEST_REPORT.md), and all text meets WCAG AA.
+- **Source maps:** "Missing source maps" is a best-practice note, and source maps are deliberately not shipped.
 
 ## Frame rate
 

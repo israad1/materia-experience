@@ -12,7 +12,13 @@ MATERIA is an experimental scroll-driven WebGL 2 experience. It follows matter t
 6. **Singularity:** the closing sequence.
 
 - **Live site:** https://materia-experience.vercel.app
-- **Creative direction (Figma):** https://www.figma.com/design/Z5jKQgxcvpN9z2vECAKDlU
+- **Creative direction (Figma, partial):** https://www.figma.com/design/Z5jKQgxcvpN9z2vECAKDlU
+
+| | |
+| --- | --- |
+| ![Genesis](docs/screenshots/desktop-genesis.jpg) | ![Crystallization](docs/screenshots/desktop-crystallization.jpg) |
+| ![Dissolution](docs/screenshots/desktop-dissolution.jpg) | ![Liquid state](docs/screenshots/desktop-liquid.jpg) |
+| ![The laboratory](docs/screenshots/desktop-laboratory.jpg) | ![Singularity](docs/screenshots/desktop-singularity.jpg) |
 
 ## Stack
 
@@ -45,6 +51,7 @@ vercel deploy --prod # production
 - [Motion system](docs/MOTION_SYSTEM.md)
 - [Performance report](docs/PERFORMANCE_REPORT.md)
 - [Test report](docs/TEST_REPORT.md)
+- [Delivery report](docs/DELIVERY_REPORT.md)
 
 ## Accessibility and resilience
 
