@@ -191,6 +191,8 @@ async function boot(): Promise<void> {
   engine.onContextRestored = () => (root.dataset.gfx = 'webgl2');
   document.querySelectorAll<HTMLElement>('[data-matter-stage]').forEach((s) => engine!.attachMatterStage(s));
   root.dataset.gfx = 'webgl2';
+  // Read-only diagnostics for performance measurement and automated tests.
+  Object.defineProperty(window, '__materia', { value: { stats: () => engine?.stats ?? null }, configurable: true });
   document.fonts.ready.then(() => {
     engine?.fontsReady();
     scroll.measure();
