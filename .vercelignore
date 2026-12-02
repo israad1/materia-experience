@@ -1,6 +1,13 @@
-.npm-cache
-.qa
-test-results
-playwright-report
-dist
-.env*
+# Upload only what the build needs.
+/*
+!index.html
+!public
+!src
+!tests
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!playwright.config.ts
+!eslint.config.js
+!vercel.json
