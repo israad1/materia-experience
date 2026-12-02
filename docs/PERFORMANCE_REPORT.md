@@ -6,8 +6,9 @@ All numbers below were measured, and each applies only to the setup it names. An
 
 | Chunk | Raw | Gzip | Loading |
 | --- | --- | --- | --- |
-| Entry JS | 33.1 KB | 12.8 KB | Blocking |
+| Entry JS | 33.8 KB | 13.1 KB | Blocking |
 | CSS | 24.4 KB | 6.7 KB | Blocking |
+| Study mode | 41.0 KB | 16.2 KB | Lazy, on first open (or a `?study` link) |
 | Engine | 47.6 KB | 16.3 KB | Lazy, after first paint, at idle |
 | three.js | 531.8 KB | 131.5 KB | Lazy, with the engine |
 | Bricolage Grotesque (latin, variable) | 131 KB | woff2 | Preloaded |

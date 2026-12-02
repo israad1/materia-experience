@@ -35,6 +35,9 @@ export class Chrome {
   private lensX = new Spring(0);
   private lensW = new Spring(0);
   private active: ChapterId | null = null;
+  get activeChapter(): ChapterId | null {
+    return this.active;
+  }
   private tone: 'light' | 'dark' | null = null;
   private lastStats = 0;
   onQualityChange: (() => void) | null = null;

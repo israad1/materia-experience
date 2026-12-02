@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>MATERIA® — The Future of Matter</title>
-    <meta name="description" content="An interactive study of matter in six states: liquid metal, crystal, particles, fluid, a material laboratory and a final singularity. Real-time graphics you can touch." />
+    <meta name="description" content="An interactive study of matter in six states: liquid metal, crystal, particles, fluid, a material laboratory and a final singularity. Real-time graphics you can touch, with a study mode for students: phase diagrams, unit cells, heating curves and a quiz." />
     <meta name="theme-color" content="#D3D6DB" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://materia-experience.vercel.app/" />
@@ -57,6 +57,10 @@
           <svg viewBox="0 0 20 20" aria-hidden="true" class="i-pause"><rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/></svg>
           <svg viewBox="0 0 20 20" aria-hidden="true" class="i-play"><path d="M6 4.5v11l9-5.5z"/></svg>
           <span class="label">Pause motion</span>
+        </button>
+        <button class="glass btn" type="button" id="study-toggle" aria-expanded="false" aria-controls="study">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v10c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.1v10" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="label">Study</span>
         </button>
         <button class="glass btn" type="button" id="settings-open" aria-haspopup="dialog">Settings</button>
         <button class="glass btn chapters-open" type="button" id="chapters-open" aria-haspopup="dialog">Chapters</button>
@@ -220,6 +224,21 @@
         <p>Set in Bricolage Grotesque and Geist Mono, both under the SIL Open Font License. Rendered with three.js and WebGL 2.</p>
       </div>
     </footer>
+
+    <aside class="study" id="study" aria-labelledby="study-title" hidden>
+      <header class="study__head">
+        <p class="study__chapter" data-study-chapter>Genesis</p>
+        <h2 id="study-title" tabindex="-1">Study notes</h2>
+        <div class="study__views" role="group" aria-label="Study view">
+          <button type="button" class="study-chip" data-study-view="chapter" aria-pressed="true">This chapter</button>
+          <button type="button" class="study-chip" data-study-view="quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <button type="button" class="study__close" data-study-close aria-label="Close study notes">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="study__body" data-study-body></div>
+    </aside>
 
     <dialog class="sheet glass" id="settings" aria-labelledby="settings-title">
       <form method="dialog" class="sheet__inner">

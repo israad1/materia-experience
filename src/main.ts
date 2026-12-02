@@ -6,6 +6,7 @@ import { Backdrop, Kinetic, indexLetters, splitHeading } from './animation/typog
 import { Chrome } from './ui/chrome';
 import { mountLab } from './ui/lab';
 import { installLens } from './ui/lens';
+import type { StudyPanel } from './study/panel';
 import { clamp, range } from './utilities/math';
 import { isSoftwareRenderer } from './performance/quality';
 import type { Engine, FrameInfo } from './graphics/renderer/Engine';
@@ -58,6 +59,30 @@ mountLab(document.querySelector<HTMLElement>('[data-lab-panel]')!, store, {
     delete root.dataset.anchoring;
   }));
 }
+
+// Study mode loads on demand: only when opened, linked with ?study, or left open last visit.
+let study: StudyPanel | null = null;
+const loadStudy = (openOnMount: boolean) =>
+  import('./study/panel').then(({ mountStudy }) => {
+    study ??= mountStudy(store, {
+      chapter: chrome.activeChapter ?? undefined,
+      openOnMount,
+      loadMaterial: (id) => {
+        document.getElementById(`mat-${id}`)?.click();
+        if (chrome.activeChapter !== 'laboratory') labSection.scrollIntoView({ behavior: store.get().motion === 'full' ? 'smooth' : 'auto' });
+      },
+    });
+  });
+const studyWanted = (() => {
+  if (new URLSearchParams(location.search).has('study')) return true;
+  try {
+    return /"open":true/.test(localStorage.getItem('materia:study:v1') ?? '');
+  } catch {
+    return false;
+  }
+})();
+if (studyWanted) void loadStudy(false);
+else document.getElementById('study-toggle')!.addEventListener('click', () => void loadStudy(true), { once: true });
 
 chrome.onRestart = () => {
   window.scrollTo({ top: 0, behavior: store.get().motion === 'full' ? 'smooth' : 'auto' });
@@ -120,6 +145,7 @@ function updateDom(m: Metrics, s: SceneState, now: number, dt: number): void {
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   const doc = document.documentElement.scrollHeight - m.vh;
   chrome.update(s.active, doc > 0 ? clamp(window.scrollY / doc) : 0, lum, dt);
+  study?.setChapter(s.active);
   kinetic.update(scroll.velocity, dt, store.get().motion === 'full');
   backdrop.update(scroll.stageTop('genesis'));
 

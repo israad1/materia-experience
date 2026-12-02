@@ -21,6 +21,19 @@ MATERIA is an experimental scroll-driven WebGL 2 experience. It follows matter t
 | ![Dissolution](docs/screenshots/desktop-dissolution.jpg) | ![Liquid state](docs/screenshots/desktop-liquid.jpg) |
 | ![The laboratory](docs/screenshots/desktop-laboratory.jpg) | ![Singularity](docs/screenshots/desktop-singularity.jpg) |
 
+## Study mode
+
+Press **Study** (or open [`/?study`](https://materia-experience.vercel.app/?study)) for notes that follow you through the chapters:
+
+- **Predict → observe → explain** prompts for each chapter.
+- **A phase diagram explorer** for water and CO₂, built from reference equations (IAPWS, Span & Wagner).
+- **A unit cell explorer**, with metal densities computed from lattice constants.
+- **A heating curve**, a **Reynolds number calculator** and an **E = mc² calculator**.
+- **Real material properties** for the lab's presets.
+- **An 8-question quiz.**
+
+Every chapter also says honestly where the visuals take artistic liberties. Progress stays in the browser. Details: [docs/STUDY_MODE.md](docs/STUDY_MODE.md).
+
 ## Stack
 
 - Vite and TypeScript (strict), with three.js as the only runtime dependency.
@@ -47,6 +60,7 @@ vercel deploy --prod # production
 
 ## Docs
 
+- [Study mode](docs/STUDY_MODE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Graphics architecture](docs/GRAPHICS_ARCHITECTURE.md)
 - [Motion system](docs/MOTION_SYSTEM.md)

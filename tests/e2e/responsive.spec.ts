@@ -36,6 +36,27 @@ for (const [w, h] of SIZES) {
   });
 }
 
+for (const [w, h] of SIZES) {
+  test(`study panel fits and stays usable at ${w}×${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/?study#laboratory');
+    const panel = page.locator('#study');
+    await expect(panel).toBeVisible();
+    const box = (await panel.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(w);
+    expect(box.y + box.height).toBeLessThanOrEqual(h);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    // The header toggle stays reachable and named, even when icon-only.
+    await expect(page.getByRole('button', { name: 'Study', exact: true })).toBeVisible();
+    // Panel controls meet the 44px touch-target size.
+    const small = await page.$$eval('#study button, #study .study-seg__item label, #study .study-option', (els) =>
+      els.filter((e) => (e as HTMLElement).offsetParent && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent?.trim()),
+    );
+    expect(small).toEqual([]);
+  });
+}
+
 test('visual regression: static-fallback composition @chromium', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Baselines are kept for Chromium only');
   await page.addInitScript(disableWebGL2);
