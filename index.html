@@ -26,6 +26,8 @@
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        // Initial anchor jumps are instant; smooth scrolling is only for in-page navigation.
+        d.dataset.anchoring = '';
         try {
           var p = JSON.parse(localStorage.getItem('materia:prefs:v1') || '{}');
           var m = p.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full');

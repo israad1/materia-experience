@@ -42,15 +42,20 @@ mountLab(document.querySelector<HTMLElement>('[data-lab-panel]')!, store, {
   },
 });
 
-// Re-anchor deep links once fonts have settled the layout: WebKit can lose the
-// native hash jump when section heights change after first paint.
-const deepLink = document.getElementById(location.hash.slice(1));
-if (deepLink && (CHAPTERS as readonly string[]).includes(deepLink.id)) {
-  const startY = window.scrollY;
+// Settle deep links once fonts have fixed the layout. WebKit can drop or cut short
+// the native hash jump when section heights change after first paint. Scrolling
+// stays instant (html[data-anchoring]) until this is done.
+{
+  const target = document.getElementById(location.hash.slice(1));
+  let touched = false;
+  const onInput = () => { touched = true; };
+  const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+  inputs.forEach((t) => window.addEventListener(t, onInput, { once: true, passive: true }));
   document.fonts.ready.then(() => requestAnimationFrame(() => {
-    const top = deepLink.getBoundingClientRect().top;
-    // Skip if the reader has already scrolled away, or the jump already landed.
-    if (Math.abs(window.scrollY - startY) < 2 && Math.abs(top) > 2) deepLink.scrollIntoView({ block: 'start' });
+    if (target && (CHAPTERS as readonly string[]).includes(target.id) && !touched
+      && Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView({ block: 'start' });
+    inputs.forEach((t) => window.removeEventListener(t, onInput));
+    delete root.dataset.anchoring;
   }));
 }
 
