@@ -1,0 +1,6 @@
+.npm-cache
+.qa
+test-results
+playwright-report
+dist
+.env*
