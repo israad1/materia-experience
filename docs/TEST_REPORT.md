@@ -75,3 +75,21 @@ It covers:
 
 - Headless browsers cannot prove real GPU performance or behaviour on physical phones. Mobile results come from Chromium device emulation only.
 - Safari on iOS and Firefox on Android were not tested on real hardware.
+
+
+## Platform (December 2026)
+
+- **Unit tests:** 148 passing (`npm test`), covering MD, EOS, quantum, structures, catalog densities, the proxy policy, the literature helpers, the Academy answers and the live benchmarks.
+- **End-to-end:** 209 passing and 16 skipped (mobile-only and desktop-only splits) across Chromium, Firefox, WebKit and mobile Chromium (`npm run build && npm run e2e`). Platform coverage is in `tests/e2e/platform.spec.ts` and `tests/e2e/platform.mobile.spec.ts`.
+- **Fixed during testing:**
+  - unfocusable scrollable equations (axe `scrollable-region-focusable`);
+  - an `aria-label` on a `<pre>` (now `role="log"`);
+  - invalid MathML from `r_{\min}` in Firefox;
+  - a screen-reader-only header escaping a scroll container on mobile;
+  - a race where a slow arXiv search replaced a newer DOI result.
+- **Checked by hand against the live services:**
+  - Materials Project search (15 Mg₂SiO₄ entries) and structure load;
+  - PubChem (caffeine, 24 atoms) and RCSB (1CRN, 327 atoms);
+  - OpenAlex, arXiv and Crossref;
+  - all seven Workbench templates in Pyodide.
+  The COD timed out from the development network.

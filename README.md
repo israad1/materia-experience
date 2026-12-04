@@ -21,6 +21,27 @@ MATERIA is an experimental scroll-driven WebGL 2 experience. It follows matter t
 | ![Dissolution](docs/screenshots/desktop-dissolution.jpg) | ![Liquid state](docs/screenshots/desktop-liquid.jpg) |
 | ![The laboratory](docs/screenshots/desktop-laboratory.jpg) | ![Singularity](docs/screenshots/desktop-singularity.jpg) |
 
+## The platform
+
+Beyond the experience, MATERIA is a scientific learning platform. Every number on it states where it comes from.
+
+| Section | What it does |
+| --- | --- |
+| [Explore](https://materia-experience.vercel.app/explore/) | 3D viewer for crystals, molecules and proteins: a curated offline library, live Materials Project (OPTIMADE), PubChem, RCSB PDB and COD, plus CIF/XYZ/PDB/SDF uploads. Measurements, coordination polyhedra, Miller planes with Bragg angles, supercells, comparison, CIF/XYZ/PNG export. |
+| [Simulate](https://materia-experience.vercel.app/simulate/) | Lennard-Jones molecular dynamics (velocity Verlet, Langevin, g(r), MSD, diffusion) in a Web Worker; Birch–Murnaghan, Vinet and Murnaghan fits with uncertainties. |
+| [Quantum](https://materia-experience.vercel.app/quantum/) | Hydrogenic orbitals, particle in a box and harmonic oscillator, Crank–Nicolson wave packets and tunnelling, double slit, tight-binding bands, Bloch sphere. |
+| [Academy](https://materia-experience.vercel.app/academy/) | Seven lessons with derivations, checked problems and links to the labs; glossary; progress saved locally. |
+| [Research](https://materia-experience.vercel.app/research/) | Live OpenAlex and arXiv search, Crossref DOI lookup, reading list with BibTeX export, the papers behind each lab. |
+| [Workbench](https://materia-experience.vercel.app/workbench/) | Python (numpy, scipy, pandas, matplotlib, scikit-learn) via Pyodide in a Web Worker, with templates, data attach and stop. |
+| [Validation](https://materia-experience.vercel.app/validation/) | Benchmarks you can run in the browser, the test inventory, provenance labels and limitations. |
+
+| | |
+| --- | --- |
+| ![Structure viewer](docs/screenshots/platform/explore-viewer.png) | ![Workbench](docs/screenshots/platform/workbench.png) |
+| ![Academy](docs/screenshots/platform/academy.png) | ![Validation](docs/screenshots/platform/validation.png) |
+
+Details: [platform architecture](docs/PLATFORM_ARCHITECTURE.md), [validation](docs/VALIDATION.md), [data sources](docs/DATA_SOURCES.md), [feature inventory and limitations](docs/FEATURES.md).
+
 ## Study mode
 
 Press **Study** (or open [`/?study`](https://materia-experience.vercel.app/?study)) for notes that follow you through the chapters:
@@ -36,7 +57,7 @@ Every chapter also says honestly where the visuals take artistic liberties. Prog
 
 ## Stack
 
-- Vite and TypeScript (strict), with three.js as the only runtime dependency.
+- Vite (multi-page) and TypeScript (strict). Runtime dependencies: three.js and KaTeX. Pyodide loads on demand from a CDN, only on the Workbench.
 - **Rendering:** an SDF raymarcher (metaballs, crystal lattice, dispersion, thin-film), GPGPU particles, and a stable-fluids solver.
 - **Interface:** plain HTML and CSS with liquid-glass controls, self-hosted variable fonts, and no framework.
 - **Tests:** Vitest for units, and Playwright for end-to-end runs in Chromium, Firefox, WebKit and mobile Chromium.
@@ -58,8 +79,14 @@ vercel deploy        # preview
 vercel deploy --prod # production
 ```
 
+Rollback: `vercel rollback` (or promote any earlier deployment in the Vercel dashboard). Every production deployment stays available by its own URL.
+
 ## Docs
 
+- [Platform architecture](docs/PLATFORM_ARCHITECTURE.md)
+- [Validation](docs/VALIDATION.md)
+- [Data sources](docs/DATA_SOURCES.md)
+- [Features and limitations](docs/FEATURES.md)
 - [Study mode](docs/STUDY_MODE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Graphics architecture](docs/GRAPHICS_ARCHITECTURE.md)

@@ -60,3 +60,29 @@ The display refresh rate (60 Hz) caps these results. The p95 frame time sits at 
 - DPR 2 or 3, and high-refresh (120 Hz) displays.
 - Physical mobile devices. Headless or emulated runs say nothing about real mobile GPU throughput or thermals.
 - Discrete GPUs and Apple Silicon.
+
+
+## Platform pages (December 2026)
+
+Local production build, Chromium, desktop, warm disk cache off.
+
+| Page | First contentful paint | Transferred |
+| --- | --- | --- |
+| Home | 188 ms | 333 KB |
+| Explore | 496 ms | 479 KB |
+| Simulate | 308 ms | 350 KB |
+| Quantum | 564 ms | 362 KB |
+| Academy | 304 ms | 334 KB |
+| Research | 104 ms | 252 KB |
+| Workbench | 116 ms | 253 KB |
+| Validation | 156 ms | 268 KB |
+
+**Bundles (gzip):**
+
+| Chunk | Size |
+| --- | --- |
+| three.js | 139 KB (shared; homepage and Explore only) |
+| Shared platform shell with KaTeX | 81 KB |
+| Page chunks | 5–14 KB each |
+
+The homepage bundle is unchanged. Pyodide (about 10 MB) downloads only when a reader first runs code on the Workbench. Molecular dynamics and Python run in Web Workers.
