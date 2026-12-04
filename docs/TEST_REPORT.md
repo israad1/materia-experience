@@ -80,7 +80,7 @@ It covers:
 ## Platform (December 2026)
 
 - **Unit tests:** 148 passing (`npm test`), covering MD, EOS, quantum, structures, catalog densities, the proxy policy, the literature helpers, the Academy answers and the live benchmarks.
-- **End-to-end:** 209 passing and 16 skipped (mobile-only and desktop-only splits) across Chromium, Firefox, WebKit and mobile Chromium (`npm run build && npm run e2e`). Platform coverage is in `tests/e2e/platform.spec.ts` and `tests/e2e/platform.mobile.spec.ts`.
+- **End-to-end:** 210 passing and 16 skipped (mobile-only and desktop-only splits) across Chromium, Firefox, WebKit and mobile Chromium (`npm run build && npm run e2e`). Platform coverage is in `tests/e2e/platform.spec.ts` and `tests/e2e/platform.mobile.spec.ts`.
 - **Fixed during testing:**
   - unfocusable scrollable equations (axe `scrollable-region-focusable`);
   - an `aria-label` on a `<pre>` (now `role="log"`);

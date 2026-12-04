@@ -76,7 +76,7 @@ All 21 DOIs cited in the source resolve in Crossref to the cited title and year 
 
 ## End-to-end
 
-Playwright runs 209 tests across Chromium, Firefox, WebKit and mobile Chromium. On every platform page they check:
+Playwright runs 210 tests across Chromium, Firefox, WebKit and mobile Chromium. On every platform page they check:
 
 - the page loads with no console errors;
 - axe finds no serious or critical WCAG 2 A/AA violations;
