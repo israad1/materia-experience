@@ -23,6 +23,7 @@
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@playwright/test": "^1.65.2",
     "@types/katex": "^0.16.8",
+    "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",

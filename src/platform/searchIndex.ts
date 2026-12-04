@@ -17,5 +17,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: 'Double-slit interference', section: 'Quantum', url: '/quantum/#double-slit', summary: 'de Broglie waves, single detections, which-path', keywords: 'double slit interference diffraction de broglie electron c60 decoherence' },
   { title: 'Tight-binding bands', section: 'Quantum', url: '/quantum/#bands', summary: 'Chain, diatomic chain and graphene band structures', keywords: 'band structure tight binding graphene dirac brillouin zone gap hopping bloch theorem ssh' },
   { title: 'Bloch sphere and spin', section: 'Quantum', url: '/quantum/#spin', summary: 'Qubit states, gates, precession, measurement', keywords: 'qubit spin bloch sphere pauli hadamard gate larmor precession born rule measurement' },
+  { title: 'Structure viewer', section: 'Explore', url: '/explore/', summary: 'Crystals and molecules in 3D with measurements and Miller planes', keywords: 'crystal structure unit cell lattice cif xyz pdb sdf upload viewer bonds coordination polyhedra miller plane d spacing bragg supercell density' },
+  { title: 'Materials Project search', section: 'Explore', url: '/explore/#viewer', summary: 'DFT structures and stability via OPTIMADE', keywords: 'materials project optimade dft energy above hull formation energy mp id' },
+  { title: 'PubChem and Protein Data Bank', section: 'Explore', url: '/explore/#viewer', summary: 'Molecules and proteins by name or ID', keywords: 'pubchem molecule compound conformer protein pdb rcsb cod crystallography open database' },
+  { title: 'Compare structures', section: 'Explore', url: '/explore/#compare', summary: 'Side-by-side density, volume and coordination', keywords: 'compare comparison experimental vs dft' },
   { title: 'Scientific validation', section: 'MATERIA', url: '/validation/', summary: 'What is tested, against which references, and with which tolerances', keywords: 'tests accuracy reference tolerance limitations provenance' },
 ];
