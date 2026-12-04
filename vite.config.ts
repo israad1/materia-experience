@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 // Multi-page build: the experience at / plus one entry per platform section.
-const PAGES = ['simulate'];
+const PAGES = ['simulate', 'quantum'];
 
 export default defineConfig({
   build: {
