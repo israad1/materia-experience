@@ -105,7 +105,7 @@ LESSONS.forEach((l, n) => {
       h(
         'div',
         { class: 'lesson__body' },
-        ...l.body.map((b) => (typeof b === 'string' ? h('p', {}, rich(b)) : h('div', { class: 'eq' }, tex(b.eq, true)))),
+        ...l.body.map((b) => (typeof b === 'string' ? h('p', {}, rich(b)) : tex(b.eq, true))),
         h('h3', {}, 'Problems'),
         h('ol', { class: 'problems' }, ...l.problems.map((p, i) => problemEl(l, p, i))),
         h('h3', {}, 'Further reading'),

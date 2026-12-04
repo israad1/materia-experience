@@ -55,14 +55,14 @@ export const LESSONS: Lesson[] = [
     objectives: ['Read a pair potential: well depth, equilibrium distance, repulsion.', 'Explain how molecular dynamics turns forces into trajectories.', 'Connect kinetic energy to temperature.'],
     body: [
       'Atoms attract at long range (fluctuating dipoles: the van der Waals force) and repel strongly at short range (overlapping electron clouds and the Pauli principle). For noble gases the Lennard-Jones potential captures both:',
-      { eq: 'U(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right],\\qquad r_{\\min} = 2^{1/6}\\sigma,\\quad U(r_{\\min}) = -\\varepsilon' },
+      { eq: 'U(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right],\\qquad r_{\\text{min}} = 2^{1/6}\\sigma,\\quad U(r_{\\text{min}}) = -\\varepsilon' },
       'Molecular dynamics integrates Newton’s equations for every atom. Velocity Verlet is the standard method: half a velocity kick, a full position drift, new forces, another half kick. It is time-reversible and symplectic, so energy does not drift systematically even over millions of steps; the energy error is bounded and scales as $\\Delta t^2$.',
       { eq: '\\mathbf v_{n+\\frac12} = \\mathbf v_n + \\tfrac{\\Delta t}{2m}\\mathbf F_n,\\quad \\mathbf r_{n+1} = \\mathbf r_n + \\Delta t\\,\\mathbf v_{n+\\frac12},\\quad \\mathbf v_{n+1} = \\mathbf v_{n+\\frac12} + \\tfrac{\\Delta t}{2m}\\mathbf F_{n+1}' },
       'Temperature is not put in by hand; it is measured from motion. Each quadratic degree of freedom holds $\\tfrac12 k_B T$ on average (equipartition), so for $N$ atoms with $3N - 3$ free momenta, $T = 2K/[(3N-3)k_B]$.',
       'A crystal started at temperature $T_0$ with zero potential energy above the minimum quickly shares its kinetic energy with the potential, and settles near $T_0/2$: half the energy ends up stored in the springs. You can see this in the MD lab.',
     ],
     problems: [
-      { q: 'For argon, $\\sigma = 3.405$ Å. At what separation (Å) is the Lennard-Jones energy lowest?', answer: 3.822, unit: 'Å', tol: 0.003, solution: ['$r_{\\min} = 2^{1/6}\\sigma = 1.12246 \\times 3.405 = 3.822$ Å.'] },
+      { q: 'For argon, $\\sigma = 3.405$ Å. At what separation (Å) is the Lennard-Jones energy lowest?', answer: 3.822, unit: 'Å', tol: 0.003, solution: ['$r_{\\text{min}} = 2^{1/6}\\sigma = 1.12246 \\times 3.405 = 3.822$ Å.'] },
       { q: 'What is the mean kinetic energy of one atom at 300 K, in eV? ($k_B = 8.617\\,333 \\times 10^{-5}$ eV/K)', answer: 0.038778, unit: 'eV', tol: 0.003, solution: ['$\\langle K\\rangle = \\tfrac32 k_B T = 1.5 \\times 8.6173\\times10^{-5} \\times 300 = 0.03878$ eV.'] },
     ],
     labs: [{ label: 'Run the molecular dynamics lab', href: '/simulate/#md' }],

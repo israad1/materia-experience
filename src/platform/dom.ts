@@ -20,7 +20,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
 
 /** Render TeX to an element. Display mode for block equations. */
 export function tex(src: string, display = false): HTMLElement {
-  const el = h(display ? 'div' : 'span', { class: display ? 'eq' : 'eq-inline' });
+  // Display equations may scroll sideways on small screens, so they must be reachable by keyboard.
+  const el = h(display ? 'div' : 'span', display ? { class: 'eq', tabindex: 0, role: 'group', 'aria-label': 'Equation' } : { class: 'eq-inline' });
   el.innerHTML = katex.renderToString(src, { displayMode: display, throwOnError: false, output: 'htmlAndMathml' });
   return el;
 }

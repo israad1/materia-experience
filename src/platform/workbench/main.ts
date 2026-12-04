@@ -22,7 +22,7 @@ let running = false;
 const files: { name: string; text: string }[] = [];
 
 const status = h('p', { class: 'status', role: 'status', 'aria-live': 'polite' }, 'Python is not loaded yet. It loads when you first run code.');
-const out = h('pre', { class: 'wb-out', tabindex: 0, 'aria-label': 'Output', 'aria-live': 'polite' });
+const out = h('pre', { class: 'wb-out', tabindex: 0, role: 'log', 'aria-label': 'Output' });
 const figs = h('div', { class: 'wb-figs' });
 let transcript = '';
 

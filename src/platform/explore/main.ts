@@ -288,7 +288,7 @@ function show(l: Loaded): void {
   updatePlane();
   for (const b of lib.querySelectorAll('button')) b.setAttribute('aria-current', String(l.key === `cat:${b.dataset.id}`));
   if (!l.key.startsWith('file:')) history.replaceState(null, '', `?s=${encodeURIComponent(l.key)}${location.hash}`);
-  setStatus(`${l.s.title}: ${l.s.atoms.length} atoms${l.s.atoms.length > 5000 ? ' (large: bonds and labels are simplified)' : ''}.`);
+  setStatus(`${l.s.title}: ${l.s.atoms.length} atoms${l.s.atoms.length > 5000 ? ' (large: bonds and labels are simplified)' : ''}.${viewer.gl ? '' : ' Drawing in 2D because WebGL is unavailable.'}`);
 }
 
 // ------------------------------------------------------------------ layout
@@ -313,7 +313,6 @@ const centre = h(
   h('div', { class: 'panel' }, rep.el, h('div', { class: 'btns' }, cellCk, bndCk, lblCk, polyCk), planeCtl, superCtl, exports),
 );
 sec.append(h('div', { class: 'explore' }, left, centre, h('div', { class: 'lab__stage' }, info, measure)));
-if (!viewer.gl) setStatus('WebGL is unavailable, so the viewer is drawing in 2D. All measurements still work.');
 
 sec.append(
   notes({
