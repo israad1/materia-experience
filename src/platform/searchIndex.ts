@@ -21,5 +21,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: 'Materials Project search', section: 'Explore', url: '/explore/#viewer', summary: 'DFT structures and stability via OPTIMADE', keywords: 'materials project optimade dft energy above hull formation energy mp id' },
   { title: 'PubChem and Protein Data Bank', section: 'Explore', url: '/explore/#viewer', summary: 'Molecules and proteins by name or ID', keywords: 'pubchem molecule compound conformer protein pdb rcsb cod crystallography open database' },
   { title: 'Compare structures', section: 'Explore', url: '/explore/#compare', summary: 'Side-by-side density, volume and coordination', keywords: 'compare comparison experimental vs dft' },
+  { title: 'Literature search', section: 'Research', url: '/research/#search', summary: 'OpenAlex and arXiv, live', keywords: 'papers literature search openalex arxiv preprint citations journal articles' },
+  { title: 'DOI lookup and reading list', section: 'Research', url: '/research/#saved', summary: 'Crossref lookup, bookmarks, BibTeX export', keywords: 'doi crossref bookmark bibtex reference manager citation export reading list' },
+  { title: 'Papers behind the labs', section: 'Research', url: '/research/#papers', summary: 'Primary sources each lab implements', keywords: 'verlet vinet birch murnaghan crank nicolson wallace graphene ssh references sources' },
   { title: 'Scientific validation', section: 'MATERIA', url: '/validation/', summary: 'What is tested, against which references, and with which tolerances', keywords: 'tests accuracy reference tolerance limitations provenance' },
 ];

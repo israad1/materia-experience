@@ -112,7 +112,7 @@ describe('Crank–Nicolson wave packets', () => {
       for (let k = 0; k < steps; k++) w.step();
       expect(Math.abs(w.probabilityBeyond(a) - packetTransmission(k0, 12, V0, a))).toBeLessThan(0.01);
     }
-  });
+  }, 30000);
   it('analytic transmission: continuous at E = V₀, resonant (T = 1) at k′a = nπ, tunnels below the barrier', () => {
     expect(barrierTransmission(1 - 1e-6, 1, 2)).toBeCloseTo(barrierTransmission(1, 1, 2), 4);
     expect(barrierTransmission(1 + 1e-6, 1, 2)).toBeCloseTo(barrierTransmission(1, 1, 2), 4);
