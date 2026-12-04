@@ -262,6 +262,7 @@ main {
   color: var(--fg-soft);
 }
 .p-section {
+  min-width: 0;
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
   border-bottom: 1px solid var(--hair);
 }
@@ -570,6 +571,7 @@ textarea.field {
   font-variant-numeric: tabular-nums;
 }
 .table-wrap {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--hair);
   border-radius: var(--radius);
@@ -1115,4 +1117,125 @@ dialog.p-search::backdrop {
   height: auto;
   background: #fff;
   border-radius: 0.5rem;
+}
+
+/* --- Academy ------------------------------------------------------------ */
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 46rem);
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lesson .panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--t-sm);
+  display: grid;
+  gap: 0.35rem;
+}
+.lesson__body {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.lesson__body > p {
+  margin: 0;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+.lesson__body h3 {
+  margin: 1rem 0 0;
+}
+.lesson__body .eq {
+  overflow-x: auto;
+}
+.problems {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.problem {
+  display: grid;
+  gap: 0.5rem;
+}
+.problem .inline-form {
+  max-width: 24rem;
+  align-items: center;
+}
+.problem .unit {
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+}
+.problem [data-tone='good'] {
+  color: #3fcf9f;
+}
+.problem [data-tone='error'] {
+  color: #f08a6c;
+}
+.problem details p {
+  margin: 0.4rem 0 0;
+}
+.problem .ans {
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+}
+.refs {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--t-sm);
+  color: var(--fg-soft);
+}
+.glossary {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
+  gap: 0.6rem 1.5rem;
+  max-width: 64rem;
+}
+.glossary dt {
+  font-weight: 620;
+}
+.glossary dd {
+  margin: 0;
+  color: var(--fg-soft);
+}
+@media (max-width: 700px) {
+  .glossary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .glossary dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* --- Validation --------------------------------------------------------- */
+.validation td[data-tone='good'] {
+  color: #3fcf9f;
+  font-weight: 600;
+}
+.validation td[data-tone='error'] {
+  color: #f08a6c;
+  font-weight: 600;
+}
+.validation td.num {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+}
+.p-index-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+.p-index-list ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--t-sm);
+  color: var(--fg-soft);
 }

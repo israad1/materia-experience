@@ -25,5 +25,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: 'DOI lookup and reading list', section: 'Research', url: '/research/#saved', summary: 'Crossref lookup, bookmarks, BibTeX export', keywords: 'doi crossref bookmark bibtex reference manager citation export reading list' },
   { title: 'Papers behind the labs', section: 'Research', url: '/research/#papers', summary: 'Primary sources each lab implements', keywords: 'verlet vinet birch murnaghan crank nicolson wallace graphene ssh references sources' },
   { title: 'Python workbench', section: 'Workbench', url: '/workbench/', summary: 'numpy, scipy, pandas, matplotlib in the browser', keywords: 'python pyodide notebook code numpy scipy pandas matplotlib scikit learn csv analysis script debye random walk machine learning' },
+  { title: 'Crystal lattices, Miller indices and diffraction', section: 'Academy', url: '/academy/#crystals', summary: 'Lesson with worked problems', keywords: 'lattice basis miller bragg diffraction fcc packing density xrd' },
+  { title: 'Interatomic forces and molecular dynamics', section: 'Academy', url: '/academy/#potentials', summary: 'Lesson with worked problems', keywords: 'lennard jones potential verlet equipartition temperature kinetic energy' },
+  { title: 'Compression and equations of state', section: 'Academy', url: '/academy/#eos', summary: 'Lesson with worked problems', keywords: 'bulk modulus murnaghan birch compression pressure' },
+  { title: 'Quantisation: boxes and atoms', section: 'Academy', url: '/academy/#quantum', summary: 'Lesson with worked problems', keywords: 'particle in a box hydrogen energy levels lyman photon wavelength quantum dot' },
+  { title: 'From atoms to bands', section: 'Academy', url: '/academy/#bands', summary: 'Lesson with worked problems', keywords: 'band structure tight binding graphene fermi velocity dirac bloch' },
+  { title: 'Diffusion and random walks', section: 'Academy', url: '/academy/#diffusion', summary: 'Lesson with worked problems', keywords: 'einstein relation msd random walk diffusion coefficient' },
+  { title: 'The Boltzmann factor', section: 'Academy', url: '/academy/#boltzmann', summary: 'Lesson with worked problems', keywords: 'boltzmann population arrhenius activation thermal kT' },
+  { title: 'Glossary', section: 'Academy', url: '/academy/#glossary', summary: 'Definitions of key terms', keywords: 'glossary definitions terms dictionary' },
   { title: 'Scientific validation', section: 'MATERIA', url: '/validation/', summary: 'What is tested, against which references, and with which tolerances', keywords: 'tests accuracy reference tolerance limitations provenance' },
 ];

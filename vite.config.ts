@@ -2,7 +2,7 @@ import { defineConfig, type Connect, type Plugin } from 'vite';
 import { handleProxy } from './src/platform/proxyPolicy';
 
 // Multi-page build: the experience at / plus one entry per platform section.
-const PAGES = ['simulate', 'quantum', 'explore', 'research', 'workbench'];
+const PAGES = ['simulate', 'quantum', 'explore', 'research', 'workbench', 'academy', 'validation'];
 
 // Serve /api/proxy locally (dev and preview) with the same handler as the Vercel function.
 const middleware: Connect.NextHandleFunction = (req, res, next) => {
