@@ -24,5 +24,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: 'Literature search', section: 'Research', url: '/research/#search', summary: 'OpenAlex and arXiv, live', keywords: 'papers literature search openalex arxiv preprint citations journal articles' },
   { title: 'DOI lookup and reading list', section: 'Research', url: '/research/#saved', summary: 'Crossref lookup, bookmarks, BibTeX export', keywords: 'doi crossref bookmark bibtex reference manager citation export reading list' },
   { title: 'Papers behind the labs', section: 'Research', url: '/research/#papers', summary: 'Primary sources each lab implements', keywords: 'verlet vinet birch murnaghan crank nicolson wallace graphene ssh references sources' },
+  { title: 'Python workbench', section: 'Workbench', url: '/workbench/', summary: 'numpy, scipy, pandas, matplotlib in the browser', keywords: 'python pyodide notebook code numpy scipy pandas matplotlib scikit learn csv analysis script debye random walk machine learning' },
   { title: 'Scientific validation', section: 'MATERIA', url: '/validation/', summary: 'What is tested, against which references, and with which tolerances', keywords: 'tests accuracy reference tolerance limitations provenance' },
 ];

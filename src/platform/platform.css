@@ -507,6 +507,7 @@ textarea.field {
   gap: 0.5rem;
 }
 .btn {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1052,4 +1053,66 @@ dialog.p-search::backdrop {
 .paper details p {
   margin-top: 0.5rem;
   max-width: 75ch;
+}
+
+/* --- Workbench ---------------------------------------------------------- */
+.wb {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .wb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.wb-label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.wb-code {
+  width: 100%;
+  min-height: 26rem;
+  padding: 0.9rem 1rem;
+  background: #0c0d10;
+  color: var(--fg);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  tab-size: 4;
+  resize: vertical;
+}
+.wb-out {
+  min-height: 10rem;
+  max-height: 28rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow: auto;
+  background: #0c0d10;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.wb-out:empty::before {
+  content: 'Output appears here.';
+  color: var(--fg-faint);
+}
+.wb-err {
+  color: #f08a6c;
+}
+.wb-figs {
+  display: grid;
+  gap: 1rem;
+}
+.wb-figs img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 0.5rem;
 }
